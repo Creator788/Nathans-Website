@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nathan Pearce | Road to Gold – LA 2028</title>
+  <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap)" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f5e6a3;
+      --dark: #0a0a0a;
+      --darker: #050505;
+      --text: #f0f0f0;
+      --text-muted: #a0a0a0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--darker);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(5, 5, 5, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .menu-toggle span {
+      width: 25px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      background: linear-gradient(135deg, var(--darker) 0%, #1a1a1a 50%, var(--darker) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero-tagline {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 3rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+    }
+
+    .btn-secondary:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    /* Sections */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 4rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* About Section */
+    #about {
+      background: var(--dark);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .about-image::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      right: 20px;
+      bottom: 20px;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      z-index: -1;
+    }
+
+    .about-text h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: var(--gold);
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+      color: var(--text-muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 1.5rem;
+      background: rgba(212, 175, 55, 0.1);
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Journey Section */
+    #journey {
+      background: var(--darker);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: 50%;
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    .timeline-item:nth-child(even) {
+      justify-content: flex-start;
+      padding-right: 0;
+      padding-left: 50%;
+    }
+
+    .timeline-content {
+      background: var(--dark);
+      padding: 2rem;
+      border-radius: 10px;
+      max-width: 350px;
+      position: relative;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content {
+      margin-right: 30px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-content {
+      margin-left: 30px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: var(--gold);
+      border-radius: 50%;
+      top: 2rem;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-dot {
+      right: -10px;
+      transform: translateX(50%);
+    }
+
+    .timeline-item:nth-child(even) .timeline-dot {
+      left: -10px;
+      transform: translateX(-50%);
+    }
+
+    .timeline-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-content h4 {
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-content p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Goal Section */
+    #goal {
+      background: linear-gradient(135deg, var(--dark) 0%, rgba(212, 175, 55, 0.1) 50%, var(--dark) 100%);
+      text-align: center;
+    }
+
+    .gold-medal {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 3rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 60px rgba(212, 175, 55, 0.5);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 60px rgba(212, 175, 55, 0.5); }
+      50% { box-shadow: 0 0 80px rgba(212, 175, 55, 0.8); }
+    }
+
+    .gold-medal span {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .goal-text {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .goal-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .goal-text p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    /* Support Section */
+    #support {
+      background: var(--dark);
+      text-align: center;
+    }
+
+    .support-card {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 4rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .support-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+
+    .support-card p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .donation-info {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .donation-info p {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* Connect Section */
+    #connect {
+      background: var(--darker);
+      text-align: center;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem 2.5rem;
+      background: var(--dark);
+      border-radius: 15px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      fill: var(--gold);
+    }
+
+    .social-text {
+      text-align: left;
+    }
+
+    .social-text span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .social-text strong {
+      font-size: 1.2rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--darker);
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .flag {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .about-image::before {
+        display: none;
+      }
+
+      .timeline::before {
+        left: 20px;
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        justify-content: flex-start;
+        padding-left: 60px;
+        padding-right: 0;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content,
+      .timeline-item:nth-child(even) .timeline-content {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-dot,
+      .timeline-item:nth-child(even) .timeline-dot {
+        left: 20px;
+        right: auto;
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--darker);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .support-card {
+        padding: 2rem;
+      }
+
+      .social-links {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#" class="logo">NP</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#goal">The Goal</a></li>
+      <li><a href="#support">Support</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <span class="hero-badge">🇨🇦 Team Canada – Kite Foil</span>
+      <h1>Nathan Pearce</h1>
+      <p class="hero-subtitle">Chasing Gold at LA 2028</p>
+      <p class="hero-tagline">From Pacific crossings to Olympic dreams — racing towards the podium in Formula Kite.</p>
+      <div class="cta-buttons">
+        <a href="[windathletes.ca](https://www.windathletes.ca/athletes/nathan-pearce)" target="_blank" rel="noopener" class="btn btn-primary">Support My Journey</a>
+        <a href="[instagram.com](https://www.instagram.com/nathan.pearce__)" target="_blank" rel="noopener" class="btn btn-secondary">Follow Along</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2 class="section-title">About Nathan</h2>
+    <p class="section-subtitle">A life built on wind and water</p>
+    <div class="about-grid">
+      <div class="about-image">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1530050560596-a669b6fce17b?w=600&h=750&fit=crop)" alt="Kite foiling action shot" />
+      </div>
+      <div class="about-text">
+        <h3>Born to Ride the Wind</h3>
+        <p>Nathan first hit 17 knots when he was just 4 months old aboard a canting keel race boat. He hasn't slowed down since.</p>
+        <p>From ages 9 to 12, Nathan logged over 20,000 nautical miles on an offshore Pacific sailing trip with his family — Vancouver to New Zealand and on to French Polynesia. He raced his Byte dinghy in regattas across Tonga, New Zealand, and countless Pacific bays.</p>
+        <p>At 10, Nathan discovered kite foiling and found his calling. Hour after hour on the water, he honed his skills until speed over water became second nature.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-number">20K+</div>
+            <div class="stat-label">Nautical Miles</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">2022</div>
+            <div class="stat-label">Youth Worlds</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">2028</div>
+            <div class="stat-label">Olympic Goal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <h2 class="section-title">The Journey</h2>
+    <p class="section-subtitle">Key milestones on the road to gold</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2009–2012</div>
+          <h4>Pacific Odyssey</h4>
+          <p>20,000 nautical miles from Vancouver to New Zealand and French Polynesia with family — racing in regattas across the Pacific.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">Age 10</div>
+          <h4>Discovered Kite Foiling</h4>
+          <p>Found his passion and spent countless hours mastering the art of flying over water.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">Age 12</div>
+          <h4>First Regatta Win</h4>
+          <p>La Ventana Grand Prix — 1st male U19, defeating several adult competitors.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2022</div>
+          <h4>Youth World Championships</h4>
+          <p>Qualified to represent Canada at the U19 World Youth Sailing Championships in The Hague, Netherlands.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2028</div>
+          <h4>Los Angeles Olympics</h4>
+          <p>The goal: stand on the Olympic podium in the Formula Kite class, representing Canada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="goal">
+    <h2 class="section-title">The Goal</h2>
+    <p class="section-subtitle">Eyes on the prize</p>
+    <div class="gold-medal">
+      <span>GOLD<br>2028</span>
+    </div>
+    <div class="goal-text">
+      <h3>Olympic Gold in Formula Kite</h3>
+      <p>Formula Kite makes its Olympic debut at Paris 2024 — and Nathan has his sights set on the top step of the podium at Los Angeles 2028. Every training session, every competition, every sacrifice is building toward that moment.</p>
+      <p>Representing Canada on the world's biggest stage. Flying the maple leaf to victory.</p>
+    </div>
+  </section>
+
+  <section id="support">
+    <h2 class="section-title">Support the Dream</h2>
+    <p class="section-subtitle">Help Nathan reach the Olympics</p>
+    <div class="support-card">
+      <h3>Donate via Wind Athletes Canada</h3>
+      <p>Your contribution directly supports Nathan's training, equipment, travel, and competition costs on the road to LA 2028.</p>
+      <div class="donation-info">
+        <p><strong>Tax-Deductible Donations</strong></p>
+        <p>Wind Athletes Canada is a Registered Amateur Athletic Association. All donations are eligible for tax receipts.</p>
+      </div>
+      <a href="[windathletes.ca](https://www.windathletes.ca/athletes/nathan-pearce)" target="_blank" rel="noopener" class="btn btn-primary">Donate Now</a>
+    </div>
+  </section>
+
+  <section id="connect">
+    <h2 class="section-title">Connect</h2>
+    <p class="section-subtitle">Follow Nathan's journey to the Olympics</p>
+    <div class="social-links">
+      <a href="[instagram.com](https://www.instagram.com/nathan.pearce__)" target="_blank" rel="noopener" class="social-link">
+        <svg class="social-icon" viewBox="0 0 24 24" xmlns="[w3.org](http://www.w3.org/2000/svg)">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <div class="social-text">
+          <span>Instagram</span>
+          <strong>@nathan.pearce__</strong>
+        </div>
+      </a>
+      <a href="[windathletes.ca](https://www.windathletes.ca/athletes/nathan-pearce)" target="_blank" rel="noopener" class="social-link">
+        <svg class="social-icon" viewBox="0 0 24 24" xmlns="[w3.org](http://www.w3.org/2000/svg)">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+        <div class="social-text">
+          <span>Wind Athletes Canada</span>
+          <strong>Official Profile</strong>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="flag">🇨🇦</span>
+    <p>&copy; 2025 Nathan Pearce. All rights reserved.</p>
+    <p style="margin-top: 0.5rem;">Donations via <a href="[windathletes.ca](https://www.windathletes.ca/athletes/nathan-pearce)" target="_blank" rel="noopener">Wind Athletes Canada</a></p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
